@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     let devResetUrl: string | undefined;
 
-    if (user?.password) {
+    if (user) {
       const token = crypto.randomBytes(32).toString("hex");
       const resetUrl = `${request.nextUrl.origin}/reset-password?token=${token}`;
 

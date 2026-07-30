@@ -134,7 +134,7 @@ export default function ProjectsClient() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 p-8">
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
@@ -157,7 +157,7 @@ export default function ProjectsClient() {
 
       {/* Filters */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center">
-        <div className="relative flex-1">
+        {/* <div className="relative flex-1">
           <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
           <input
             type="text"
@@ -167,12 +167,12 @@ export default function ProjectsClient() {
               setSearchQuery(e.target.value);
               setPage(1);
             }}
-            className="h-14 w-full rounded-2xl border border-border bg-card pl-12 pr-4 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary"
+            className="h-14 w-1/2 rounded-2xl border border-border bg-destructive pl-12 pr-4 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary"
           />
-        </div>
+        </div> */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-2 h-14 outline-none transition hover:border-primary focus:ring-1 focus:ring-primary">
+            <button className="flex items-center w-fit gap-3 rounded-2xl border border-border bg-card px-4 py-2 h-14 outline-none transition hover:border-primary focus:ring-1 focus:ring-primary">
               <Filter className="size-5 text-muted-foreground" />
               <span className="text-sm font-medium capitalize">
                 {statusFilter === "all" ? "All Status" : statusFilter}
@@ -256,7 +256,7 @@ export default function ProjectsClient() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-muted-foreground">
-                      <div className="flex items-center gap-2 text-xs">
+                      <div className="inline md:flex items-center gap-2 text-xs">
                         <Calendar className="size-4" />
                         {project.startDate ? new Date(project.startDate).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "No start"}
                         {project.endDate && (

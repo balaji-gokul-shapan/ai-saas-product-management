@@ -43,7 +43,7 @@ export default function UserManagementPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 p-8">
       <div>
         <h1 className="text-4xl font-bold tracking-tight">User Management</h1>
         <p className="mt-2 text-muted-foreground">

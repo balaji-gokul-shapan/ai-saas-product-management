@@ -224,7 +224,7 @@ export default function CalendarClient({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 p-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-4xl font-bold tracking-tight">Calendar</h1>
@@ -285,7 +285,7 @@ export default function CalendarClient({
 
                 <div className="space-y-3">
                   {dayItems.map((item) => (
-                    <div key={`${item.type}-${item.id}`} className="grid gap-4 rounded-2xl border border-border bg-background p-4 md:grid-cols-[1fr_auto] md:items-center">
+                    <div key={`${item.type}-${item.id}`} className="grid gap-4 rounded-2xl border border-border bg-accent p-4 md:grid-cols-[1fr_auto] md:items-center">
                       <div className="flex gap-4">
                         <div className="mt-1 h-12 w-2 rounded-full" style={{ backgroundColor: item.color }} />
                         <div className="min-w-0">

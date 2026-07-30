@@ -7,6 +7,8 @@ import {
 import { auth } from "@/auth";
 import clientPromise from "@/lib/clientPromise";
 import ChatInterface from "@/components/chat-interface";
+import TaskActivityChart from "@/components/task-activity-chart";
+import TaskPriorityChart from "@/components/task-priority-chart";
 import { Suspense } from "react";
 
 const stats = [
@@ -39,6 +41,7 @@ export default async function DashboardPage() {
   let completedTasks = 0;
   let pendingTasks = 0;
   let users: any[] = [];
+  let allTasks: any[] = [];
 
   if (session?.user?.email) {
     const client = await clientPromise;
@@ -72,6 +75,12 @@ export default async function DashboardPage() {
       ...user,
       _id: user._id.toString()
     }));
+
+    // Fetch tasks for the chart
+    allTasks = await db.collection("tasks")
+      .find({ userId: session.user.email })
+      .project({ status: 1, priority: 1 })
+      .toArray();
   }
 
   const currentStats = stats.map(item => {
@@ -82,7 +91,7 @@ export default async function DashboardPage() {
   });
   
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 p-8">
       {/* Header */}
       <div>
         <h1 className="text-4xl font-bold tracking-tight">
@@ -189,6 +198,42 @@ export default async function DashboardPage() {
           </Suspense>
         </div>
       </div>
+
+      <div className="grid gap-6 lg:grid-cols-4">
+        {/* Activity Chart */}
+        <div className="dashboard-card lg:col-span-2">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold">
+                Task Activity
+              </h2>
+
+              <p className="mt-1 text-sm text-muted-foreground">
+                Overview of tasks by status and priority.
+              </p>
+            </div>
+          </div>
+
+          <TaskActivityChart tasks={allTasks} />
+        </div>
+
+        {/* Priority Chart */}
+        <div className="dashboard-card lg:col-span-2">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold">
+                Task Priorities
+              </h2>
+
+              <p className="mt-1 text-sm text-muted-foreground">
+                Breakdown of tasks by priority level.
+              </p>
+            </div>
+          </div>
+
+          <TaskPriorityChart tasks={allTasks} />
+        </div>
+      </div>
     </div>
   );
-}
+}
